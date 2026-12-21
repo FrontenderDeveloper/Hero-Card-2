@@ -11,6 +11,9 @@ body {
   width: 100%;
 }
 header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 18px 0px;
   color: white;
   max-width: 100%;
@@ -28,7 +31,7 @@ header {
   justify-content: center;
   align-items: center;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 20px;
+  font-size: clamp(15px, 1vw, 20px);
   font-weight: 200;
 }
 .header__title span {
@@ -49,7 +52,7 @@ nav.nav-menu ul {
 }
 li.nav-menu__link {
   font-family: "DM Sans", sans-serif;
-  font-size: 16px;
+  font-size: clamp(12px, 1vw, 16px);
   font-weight: 500;
 }
 .apply-btn {
@@ -59,6 +62,7 @@ li.nav-menu__link {
   font-weight: 500;
   color: white;
   display: flex;
+
   justify-content: center;
   align-items: center;
   cursor: pointer;
@@ -74,6 +78,8 @@ header .apply-btn {
 }
 /* Main part  */
 main {
+  display: flex;
+  justify-content: center;
   max-width: 100%;
   min-height: 100vh;
   background: url("../Images/frame2.png") no-repeat;
@@ -104,7 +110,7 @@ main {
   margin-top: 16px;
   max-width: 600px;
   width: 100%;
-  font-size: 60px;
+  font-size: clamp(45px, 1vw, 60px);
   line-height: 72px;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -115,9 +121,9 @@ main {
   max-width: 490px;
   line-height: 30px;
   width: 100%;
-  font-size: 20px;
+  font-size: clamp(15px, 1vw, 20px);
   margin-top: 24px;
-  white-space: normal;
+  white-space: wrap;
   font-weight: 300;
 }
 .form {
@@ -157,23 +163,45 @@ main {
 }
 .features .feature {
   display: flex;
-  white-space: nowrap;
+  white-space: wrap;
   flex-wrap: wrap;
   color: white;
   gap: 4px;
 }
 .features .feature p {
-  font-size: 16px;
+  font-size: clamp(15px, 1vw, 20px);
   font-weight: 500;
   line-height: 28px;
 }
 .content__media {
-  flex: 0 1 50%;
   min-width: 0;
-  align-self: flex-start;
+  align-self: clamp(start, 2vw, center);
 }
 .content__media img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+@media (max-width: 992px) {
+  .content__media {
+    display: none;
+  }
+  .content {
+    justify-content: center;
+  }
+  .header .apply-btn {
+    padding: 3.5px 13px;
+  }
+  .content .apply-btn {
+    padding: 6px 13px;
+  }
+  .form input {
+    padding: 6px 7px;
+  }
+}
+@media (max-width: 768px) {
+  .features {
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
 }
